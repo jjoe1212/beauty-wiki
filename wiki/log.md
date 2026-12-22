@@ -25,3 +25,4 @@ sources: []
 - 2026-12-22 | 산출물 | outputs/deck/미국 런칭 캠페인 발표.pptx 작성(웹 슬라이드 8장 변환, 페이드 애니메이션, 근거 노트는 발표 스토리보드 참조)
 - 2026-12-22 | 산출물 | 미국 런칭 캠페인 발표.html을 아티팩트(비공개)로 게시: https://claude.ai/artifact/7CuPTH1zaVa2BsQreFBQzV
 - 2026-12-22 | 산출물 | outputs/visuals/미국 출시 준비 흐름도.html 작성(처음 계획과 라벨 지연 반영 일정 비교)
+- 2026-12-22 | 산출물 | outputs/visuals/1년차 마케팅 예산 배분.html 작성(항목별 금액·비율 인포그래픽, 검토용 표시)
