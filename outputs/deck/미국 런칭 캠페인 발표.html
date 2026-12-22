@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>랩시카 미국 런칭 캠페인</title><link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@800&family=IBM+Plex+Sans+KR:wght@400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet"><style>
+:root{--stage-bg:#E6ECDF;--slide-bg:#E6ECDF;--ink:#1F3326;--mute:#5F6F5E;--ac:#2F6B45;--card:#FAFBF7}
+*{margin:0;padding:0;box-sizing:border-box}
+/* ===========================================
+   FIXED 16:9 STAGE: MANDATORY BASE STYLES
+   Include this ENTIRE file in every presentation.
+   Slides are authored at 1920×1080 and scaled as a whole.
+   =========================================== */
+
+/* 1. Lock the browser viewport */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+
+/* 2. Full-window deck viewport */
+.deck-viewport {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+
+/* 3. Fixed 16:9 design canvas.
+   JavaScript sets transform: translate(...) scale(...). */
+.deck-stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    transform-origin: 0 0;
+    background: var(--slide-bg, #fff);
+}
+
+/* 4. Slides stack inside the fixed stage.
+   Content must be laid out at 1920×1080, not reflowed per device. */
+.slide {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    background: var(--slide-bg, #fff);
+}
+
+.slide.active,
+.slide.visible {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 1;
+}
+
+/* 5. Keep media inside authored slide bounds */
+img,
+video,
+canvas,
+svg {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* 6. Presentation chrome stays outside the slide design system */
+.deck-controls {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+
+/* 7. Print one fixed-size slide per page */
+@media print {
+    html,
+    body {
+        width: 1920px;
+        height: auto;
+        overflow: visible;
+        background: #fff;
+    }
+
+    .deck-viewport {
+        position: static;
+        overflow: visible;
+        background: #fff;
+    }
+
+    .deck-stage {
+        position: static;
+        width: auto;
+        height: auto;
+        transform: none !important;
+        background: none;
+    }
+
+    .slide {
+        position: relative;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        width: 1920px;
+        height: 1080px;
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .slide:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+
+    .deck-controls {
+        display: none !important;
+    }
+}
+
+/* 8. Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+    }
+}
+
+.deck-stage,.slide{overflow:visible}
+body{color:var(--ink);font-family:'IBM Plex Sans KR',sans-serif;word-break:keep-all}
+.abs{position:absolute}
+h1{font:800 110px/1.25 'Nanum Myeongjo',serif}
+h2{font:800 68px/1.25 'Nanum Myeongjo',serif}
+.msg{font-size:36px;font-weight:600;color:var(--ac);line-height:1.4}
+.brand{font:400 34px 'DM Serif Display';letter-spacing:.24em;color:var(--ac)}
+.src{bottom:22px;font-size:19px;color:var(--mute);white-space:nowrap}
+.pills{display:flex;gap:14px}.pills span{font-size:26px;padding:12px 26px;border:2px solid var(--ac);border-radius:99px}
+.arch{border-radius:300px 300px 24px 24px;overflow:hidden}
+.abs img{width:100%;height:100%;object-fit:cover;display:block;max-height:none}
+.bleed-left{left:calc(-1 * var(--bx,0px));top:calc(-1 * var(--by,0px));width:calc(1240px + var(--bx,0px));height:calc(1080px + 2 * var(--by,0px))}
+.stat{display:flex;align-items:center;border-top:2px solid #C3CDBB}
+.stat b{font:400 100px 'DM Serif Display';color:var(--ac);width:250px}.stat span{font-size:28px;line-height:1.35}
+.who{font-size:30px;font-weight:600}
+.card{background:var(--card);border-radius:24px;overflow:hidden}
+.shot{overflow:hidden;border-radius:0}
+.flow .shot{border-radius:24px}
+.card .kw,.card .big,.card .sub,.card .num,.card .unit{left:36px;right:24px}
+.kw{font:800 40px 'Nanum Myeongjo'}
+.big{font:400 84px/1.1 'DM Serif Display';color:var(--ac)}
+.big.q{font:800 44px/1.3 'Nanum Myeongjo'}
+.sub{font-size:26px;color:var(--mute)}.big.q{line-height:1.25!important}
+.num{top:468px;font:400 92px/1.1 'DM Serif Display';color:var(--ac)}
+.unit{top:566px;font-size:22px;color:var(--mute)}
+.tag{display:inline-block;font-size:21px;font-weight:600;padding:5px 16px;border:2px solid var(--ac);border-radius:99px;color:var(--ac);line-height:1.3;white-space:nowrap}
+.tag.on{background:var(--ac);color:#fff}
+.msg .tag{margin-left:22px;vertical-align:4px}
+.tl{left:36px;top:344px}
+.cr{border:4px solid}.cr.rec,.group.rec{border-color:var(--ac)}.cr.alt,.group.alt{border-color:#8D9C88}.cr.out,.group.out{border-color:#BCC6B5}
+.group{border-bottom:4px solid;text-align:center;font-size:30px;font-weight:600}
+.cr .nm{left:22px;top:326px;font:400 44px 'DM Serif Display'}.nm small{font:600 22px 'IBM Plex Sans KR';margin-left:12px}
+.row{left:22px;width:268px;display:flex;justify-content:space-between;align-items:baseline;font-size:22px;color:var(--mute);border-top:1px solid #D5DDCF;padding-top:8px}
+.row i{font-style:normal}.row em{font:400 32px 'DM Serif Display';font-style:normal;color:var(--ink)}
+.cost{left:22px;top:510px;font:400 64px 'DM Serif Display';color:var(--ac)}.cost small{font:400 20px 'IBM Plex Sans KR';margin-left:8px;color:var(--mute)}
+.why{left:22px;top:590px;font-size:20px;white-space:nowrap}
+.line{left:100px;top:760px;width:1720px;height:3px;background:var(--ac)}
+.dot{left:0;top:439px;width:24px;height:24px;border-radius:50%;background:var(--ac)}
+.date{left:0;top:476px;font:400 92px 'DM Serif Display';color:var(--ac)}
+.step{left:0;top:584px;font:800 38px 'Nanum Myeongjo'}.flow .sub{left:0}
+.total{font:400 210px/1.1 'DM Serif Display';color:var(--ac)}.tt{font:800 36px 'Nanum Myeongjo';margin:6px 0 18px}
+.bar{display:flex;align-items:center;gap:22px}.bar span{width:200px;font-size:28px}.bar u{display:block;height:44px;background:#9DB39A;border-radius:0 8px 8px 0}.bar u.hi{background:var(--ac)}.bar em{font:400 40px 'DM Serif Display';font-style:normal}
+.tline{left:100px;top:842px;width:1720px;height:3px;background:var(--ac)}
+.pt b{display:block;font:400 60px 'DM Serif Display';line-height:1.3}.pt span{font-size:26px}
+.pt::before{content:"";position:absolute;left:0;top:-28px;width:22px;height:22px;border-radius:50%;background:var(--ac)}
+.dc .who2{left:36px;top:26px;font-size:25px;font-weight:600}.tl2{left:36px;top:70px}
+.num2{left:34px;top:112px;font:400 100px/1.15 'DM Serif Display';color:var(--ac)}
+.item{left:36px;top:240px;font:800 31px 'Nanum Myeongjo'}.eff{left:36px;top:290px;font-size:23px;color:var(--mute)}
+.r{opacity:0}
+.slide.visible .r{animation:up .7s cubic-bezier(.2,.7,.2,1) both}
+.slide.visible .d2{animation-delay:.25s}.slide.visible .d3{animation-delay:.5s}.slide.visible .d4{animation-delay:.75s}
+@keyframes up{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.pageno{position:fixed;right:18px;bottom:8px;font-size:13px;color:var(--mute);z-index:10}
+@media print{.r{opacity:1!important}}
+</style></head><body><div class="deck-viewport"><main class="deck-stage" id="stage">
+<section class="slide"><p class="abs brand r d1" style="left:120px;top:110px">LABCICA</p><h1 class="abs r d1" style="left:116px;top:320px">랩시카 미국<br>런칭 캠페인</h1><p class="abs msg r d2" style="left:120px;top:650px">민감 피부의 첫 진정 루틴</p><div class="abs arch r d3" style="left:780px;top:80px;width:1060px;height:920px;"><img src="assets/product.png" alt="" style="object-position:50% 80%"></div><div class="abs pills r d4" style="left:120px;top:770px"><span>토너</span><span>세럼</span><span>배리어 크림</span></div><p class="abs src r d4" style="left:120px">근거 · 3/23 타깃·라인업 회의 · 캠페인 이미지 모음</p></section>
+<section class="slide"><div class="abs r d3 bleed-left"><img src="assets/target.png" alt="" style="object-position:45% 50%"></div><h2 class="abs r d1" style="left:1310px;top:90px;width:560px">밤의 영상 속<br>민감 피부 고객</h2><p class="abs msg r d2" style="left:1310px;top:290px;width:560px">밤에 영상을 보며<br>진정을 찾는다</p><p class="abs who r d4" style="left:1310px;top:430px">20~34세 · 민감 피부</p><div class="abs stat r d4" style="left:1310px;top:500px;width:540px;height:140px;"><b>58%</b><span>스스로<br>민감 피부</span></div><div class="abs stat r d4" style="left:1310px;top:655px;width:540px;height:140px;"><b>47%</b><span>숏폼에서<br>정보 탐색</span></div><div class="abs stat r d4" style="left:1310px;top:810px;width:540px;height:140px;"><b>68%</b><span>마켓플레이스<br>스킨케어 구매</span></div><p class="abs src r d4" style="left:1310px">근거 · 3/23 타깃 회의 · 3/30 설문(500명)</p></section>
+<section class="slide"><h2 class="abs r d1" style="left:100px;top:70px;width:1720px">쉬운 성분, 보이는 진정</h2><p class="abs msg r d2" style="left:100px;top:170px;width:1720px">성분은 쉽게, 진정은 눈에 보이게</p><div class="abs card r d3" style="left:100px;top:330px;width:540px;height:670px;"><div class="abs shot" style="left:0px;top:0px;width:540px;height:400px;"><img src="assets/d.png" alt="" style="object-position:50% 18%"></div><p class="abs kw" style="top:430px">쉬운 성분</p><p class="abs big" style="top:498px">62%</p><p class="abs sub" style="top:612px">비건·클린 보고 구매 고려</p></div><div class="abs card r d3" style="left:690px;top:330px;width:540px;height:670px;"><div class="abs shot" style="left:0px;top:0px;width:540px;height:400px;"><img src="assets/a.png" alt="" style="object-position:50% 30%"></div><p class="abs kw" style="top:430px">보이는 진정</p><p class="abs big q" style="top:490px">“가라앉는<br>붉어짐”</p><p class="abs sub" style="top:612px">루틴으로 보여 주기</p></div><div class="abs card r d3" style="left:1280px;top:330px;width:540px;height:670px;"><div class="abs shot" style="left:0px;top:0px;width:540px;height:400px;"><img src="assets/product.png" alt="" style="object-position:50% 60%"></div><p class="abs kw" style="top:430px">비건</p><p class="abs big" style="top:498px">3종</p><p class="abs sub" style="top:612px">비건 인증 유지</p></div><p class="abs src r d4" style="left:100px">근거 · 3/30 설문 · 3월 시장 조사 · 4/15 대행사 제안 · 4/22 규정 메일</p></section>
+<section class="slide"><h2 class="abs r d1" style="left:68px;top:60px;width:1720px">추천 조합 A·D·E</h2><p class="abs msg r d2" style="left:68px;top:160px;width:1720px">도달보다 타깃이 맞는 3명</p><div class="abs group rec r d3" style="left:68px;top:302px;width:1016px;height:52px;">추천</div><div class="abs group alt r d3" style="left:1148px;top:302px;width:320px;height:52px;">대안</div><div class="abs group out r d3" style="left:1532px;top:302px;width:320px;height:52px;">제외</div><div class="abs card cr rec r d3" style="left:68px;top:370px;width:320px;height:632px;"><div class="abs shot" style="left:0px;top:0px;width:312px;height:312px;"><img src="assets/a.png" alt="" style="object-position:50% 50%"></div><p class="abs nm">A<small>민감 피부 루틴</small></p><p class="abs row" style="top:398px"><i>팔로워</i><em>82만</em></p><p class="abs row" style="top:456px"><i>참여율</i><em>4.1%</em></p><p class="abs cost">$18K<small>1건</small></p><p class="abs why">타깃 일치</p></div><div class="abs card cr rec r d3" style="left:416px;top:370px;width:320px;height:632px;"><div class="abs shot" style="left:0px;top:0px;width:312px;height:312px;"><img src="assets/d.png" alt="" style="object-position:50% 50%"></div><p class="abs nm">D<small>성분 분석</small></p><p class="abs row" style="top:398px"><i>팔로워</i><em>18만</em></p><p class="abs row" style="top:456px"><i>참여율</i><em>8.5%</em></p><p class="abs cost">$6K<small>1건</small></p><p class="abs why">성분 신뢰</p></div><div class="abs card cr rec r d3" style="left:764px;top:370px;width:320px;height:632px;"><div class="abs shot" style="left:0px;top:0px;width:312px;height:312px;"><img src="assets/e.png" alt="" style="object-position:50% 50%"></div><p class="abs nm">E<small>LA 라이프스타일</small></p><p class="abs row" style="top:398px"><i>팔로워</i><em>60만</em></p><p class="abs row" style="top:456px"><i>참여율</i><em>3.4%</em></p><p class="abs cost">$14K<small>1건</small></p><p class="abs why">팝업 연계</p></div><div class="abs card cr alt r d3" style="left:1148px;top:370px;width:320px;height:632px;"><div class="abs shot" style="left:0px;top:0px;width:312px;height:312px;"><img src="assets/c.png" alt="" style="object-position:50% 50%"></div><p class="abs nm">C<small>K-뷰티 리뷰</small></p><p class="abs row" style="top:398px"><i>팔로워</i><em>120만</em></p><p class="abs row" style="top:456px"><i>참여율</i><em>2.2%</em></p><p class="abs cost">$26K<small>1건</small></p><p class="abs why">낮은 참여율 · 넓은 타깃</p></div><div class="abs card cr out r d3" style="left:1532px;top:370px;width:320px;height:632px;"><div class="abs shot" style="left:0px;top:0px;width:312px;height:312px;"><img src="assets/b.png" alt="" style="object-position:50% 50%"></div><p class="abs nm">B<small>남성 스킨케어</small></p><p class="abs row" style="top:398px"><i>팔로워</i><em>45만</em></p><p class="abs row" style="top:456px"><i>참여율</i><em>6.3%</em></p><p class="abs cost">$11K<small>1건</small></p><p class="abs why">추천·대안 조합에 없음</p></div><p class="abs src r d4" style="left:68px">근거 · 4/15 브릿지웨이브 제안 · 2차 활용권 별도</p></section>
+<section class="slide"><h2 class="abs r d1" style="left:100px;top:70px;width:1720px">티저에서 팝업까지 3단계</h2><p class="abs msg r d2" style="left:100px;top:170px;width:1720px">티저, 루틴, 방문 영상으로 잇는다<span class="tag">검토 · 10/6 출시 기준</span></p><div class="abs line r d3"></div><div class="abs flow r d3" style="left:100px;top:310px;width:540px;height:700px;"><div class="abs shot" style="left:0px;top:0px;width:540px;height:420px;"><img src="assets/product.png" alt="" style="object-position:50% 75%"></div><span class="abs dot"></span><p class="abs date">9/22</p><p class="abs step">출시 2주 전</p><p class="abs sub" style="top:640px">제품 발송 · 티저 숏폼</p></div><div class="abs flow r d3" style="left:690px;top:310px;width:540px;height:700px;"><div class="abs shot" style="left:0px;top:0px;width:540px;height:420px;"><img src="assets/a.png" alt="" style="object-position:50% 30%"></div><span class="abs dot"></span><p class="abs date">10/6</p><p class="abs step">출시 주</p><p class="abs sub" style="top:640px">A·D 루틴 영상 · 체험단 30개</p></div><div class="abs flow r d3" style="left:1280px;top:310px;width:540px;height:700px;"><div class="abs shot" style="left:0px;top:0px;width:540px;height:420px;"><img src="assets/e.png" alt="" style="object-position:50% 25%"></div><span class="abs dot"></span><p class="abs date">10/20</p><p class="abs step">팝업 기간</p><p class="abs sub" style="top:640px">E 방문 영상 · 오픈 행사</p></div><p class="abs src r d4" style="left:100px">근거 · 4/15 대행사 제안 · 4/8 입점 조건 메일 · 4/27 채널 대화</p></section>
+<section class="slide"><h2 class="abs r d1" style="left:100px;top:70px;width:1720px">온라인 먼저, 체험은 팝업</h2><p class="abs msg r d2" style="left:100px;top:170px;width:1720px">온라인에서 시작하고 매장은 검증 후에</p><div class="abs card r d3" style="left:100px;top:310px;width:540px;height:700px;"><div class="abs shot" style="left:0px;top:0px;width:540px;height:320px;"><img src="assets/target.png" alt="" style="object-position:55% 50%"></div><div class="abs tl"><span class="tag on">결정</span></div><p class="abs kw" style="top:412px">마켓플레이스</p><p class="abs num">15%</p><p class="abs unit">판매 수수료</p><p class="abs sub" style="top:600px">물류 개당 $3.2</p><p class="abs sub" style="top:642px">리뷰 체험단 · 검색 광고</p></div><div class="abs card r d3" style="left:690px;top:310px;width:540px;height:700px;"><div class="abs shot" style="left:0px;top:0px;width:540px;height:320px;"><img src="assets/popup.png" alt="" style="object-position:50% 50%"></div><div class="abs tl"><span class="tag on">결정 · 예산 전제</span></div><p class="abs kw" style="top:412px">LA 팝업</p><p class="abs num">6,000</p><p class="abs unit">목표 방문객(명)</p><p class="abs sub" style="top:600px">10일 운영</p><p class="abs sub" style="top:642px">피부 진단 · 루틴 · 샘플 바</p></div><div class="abs card r d3" style="left:1280px;top:310px;width:540px;height:700px;"><div class="abs shot" style="left:0px;top:0px;width:540px;height:320px;"><img src="assets/c.png" alt="" style="object-position:50% 30%"></div><div class="abs tl"><span class="tag">검토</span></div><p class="abs kw" style="top:412px">편집숍</p><p class="abs num">40</p><p class="abs unit">제안 매장(개)</p><p class="abs sub" style="top:600px">3개월 진열 테스트</p><p class="abs sub" style="top:642px">온라인 3개월 실적 후 판단</p></div><p class="abs src r d4" style="left:100px">근거 · 4/6 가격·채널 회의 · 4/8 입점 조건 · 4/20 바이어 미팅 · 4/21 팝업 회의</p></section>
+<section class="slide"><h2 class="abs r d1" style="left:100px;top:70px;width:1720px">30만 달러와 10월 출시</h2><p class="abs msg r d2" style="left:100px;top:170px;width:1720px">$300K로 10월 출시를 준비한다</p><div class="abs r d4" style="left:100px;top:330px;width:660px;height:360px;"><p class="total">$300K</p><p class="tt">1년차 마케팅 예산</p><span class="tag">검토</span></div><div class="abs shot r d3" style="left:1520px;top:640px;width:300px;height:170px;"><img src="assets/popup.png" alt="" style="object-position:50% 50%"></div><div class="abs bar r d4" style="left:860px;top:310px;width:960px;height:64px;"><span>인플루언서</span><u style="width:480px" class="hi"></u><em>$120K</em></div><div class="abs bar r d4" style="left:860px;top:406px;width:960px;height:64px;"><span>숏폼 광고</span><u style="width:320px" class=""></u><em>$80K</em></div><div class="abs bar r d4" style="left:860px;top:502px;width:960px;height:64px;"><span>LA 팝업</span><u style="width:280px" class=""></u><em>$70K</em></div><div class="abs bar r d4" style="left:860px;top:598px;width:960px;height:64px;"><span>마켓 광고</span><u style="width:120px" class=""></u><em>$30K</em></div><div class="abs tline r d4"></div><div class="abs pt r d4" style="left:100px;top:860px;width:300px;height:150px;"><b>6/1</b><span>생산 착수</span></div><div class="abs pt r d4" style="left:570px;top:860px;width:300px;height:150px;"><b>8/21</b><span>입고</span></div><div class="abs pt r d4" style="left:1040px;top:860px;width:300px;height:150px;"><b>10/6</b><span>출시</span></div><div class="abs pt r d4" style="left:1520px;top:860px;width:300px;height:150px;"><b>10/20</b><span>LA 팝업</span></div><div class="abs r d4" style="left:1150px;top:872px;width:100px;height:44px;"><span class="tag">검토</span></div><p class="abs src r d4" style="left:100px">근거 · 3/16 본부장 메일 · 4/21 팝업 회의 · 4/27 채널 대화</p></section>
+<section class="slide"><h2 class="abs r d1" style="left:100px;top:50px;width:1720px">본부장 결정 요청 4건</h2><p class="abs msg r d2" style="left:100px;top:150px;width:1720px">네 가지를 정하면 실행에 들어간다</p><div class="abs card dc r d3" style="left:100px;top:290px;width:840px;height:340px;"><p class="abs who2">본부장 · 5월 본부 회의</p><div class="abs tl2"><span class="tag">검토</span></div><p class="abs num2">10/6</p><p class="abs item">출시일 · 대안 9/15</p><p class="abs eff">티저·팝업 날짜 확정</p><div class="abs shot" style="left:480px;top:0px;width:360px;height:340px;"><img src="assets/popup.png" alt="" style="object-position:60% 50%"></div></div><div class="abs card dc r d3" style="left:980px;top:290px;width:840px;height:340px;"><p class="abs who2">경영회의 · 6월</p><div class="abs tl2"><span class="tag">검토</span></div><p class="abs num2">$300K</p><p class="abs item">1년차 마케팅 예산</p><p class="abs eff">팝업 진행의 전제</p><div class="abs shot" style="left:480px;top:0px;width:360px;height:340px;"><img src="assets/target.png" alt="" style="object-position:40% 50%"></div></div><div class="abs card dc r d3" style="left:100px;top:662px;width:840px;height:340px;"><p class="abs who2">랩시카 · 9/22 발송 전</p><div class="abs tl2"><span class="tag">검토</span></div><p class="abs num2">$38K</p><p class="abs item">크리에이터 A·D·E (1건씩)</p><p class="abs eff">섭외와 콘텐츠 제작 착수</p><div class="abs shot" style="left:480px;top:0px;width:360px;height:340px;"><img src="assets/a.png" alt="" style="object-position:50% 30%"></div></div><div class="abs card dc r d3" style="left:980px;top:662px;width:840px;height:340px;"><p class="abs who2">본부장 · 7월 바이어 회신 전</p><div class="abs tl2"><span class="tag">검토 · 잠정 $24</span></div><p class="abs num2">$26</p><p class="abs item">세럼 30ml 가격</p><p class="abs eff">바이어 요구 $28 이상</p><div class="abs shot" style="left:480px;top:0px;width:360px;height:340px;"><img src="assets/product.png" alt="" style="object-position:50% 80%"></div></div><p class="abs src r d4" style="left:100px">근거 · 4/27 채널 대화 · 3/16 메일 · 4/21 팝업 · 4/15 제안 · 4/6 회의 · 4/20 바이어</p></section>
+</main></div><div class="pageno"></div><script>
+const S=[...document.querySelectorAll('.slide')],stage=document.getElementById('stage'),no=document.querySelector('.pageno');let c=0;
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080),x=(innerWidth-1920*s)/2,y=(innerHeight-1080*s)/2;stage.style.transform=`translate(${x}px,${y}px) scale(${s})`;stage.style.setProperty('--bx',x/s+'px');stage.style.setProperty('--by',y/s+'px')}
+function show(i){c=Math.max(0,Math.min(i,S.length-1));S.forEach((e,k)=>{e.classList.toggle('active',k===c);e.classList.toggle('visible',k===c)});no.textContent=(c+1)+' / '+S.length;history.replaceState(null,'','#'+(c+1))}
+addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+addEventListener('hashchange',()=>show((parseInt(location.hash.slice(1))||1)-1));
+let edit=false;
+addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key==='s'&&edit){e.preventDefault();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!DOCTYPE html>'+document.documentElement.outerHTML],{type:'text/html'}));a.download='미국 런칭 캠페인 발표.html';a.click();return}
+ if(e.key==='Escape'&&edit){edit=false;document.body.contentEditable=false;return}
+ if(edit)return;
+ if(e.key==='e'||e.key==='E'){e.preventDefault();edit=true;document.body.contentEditable=true}
+ else if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(c+1)}
+ else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(c-1)}
+ else if(e.key==='Home')show(0);else if(e.key==='End')show(S.length-1)
+ else if(e.key==='f')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()});
+addEventListener('click',e=>{if(!edit)show(c+(e.clientX<innerWidth/3?-1:1))});
+let w=0;addEventListener('wheel',e=>{if(Date.now()-w>700&&Math.abs(e.deltaY)>20){w=Date.now();show(c+Math.sign(e.deltaY))}},{passive:true});
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX);addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50){e.preventDefault();show(c+(d<0?1:-1))}});
+</script>
+<!-- 근거 위키 노트
+- [[미국 런칭 캠페인 발표 스토리보드]]
+- [[2026-03-16 본부장 메일 - 진출 검토 지시 요약]]
+- [[2026-03-23 타깃·라인업 회의록 요약]]
+- [[2026-03-30 현지 소비자 설문 결과 요약]]
+- [[미국 스킨케어 시장 조사 보고서 요약]]
+- [[2026-04-06 가격·채널 회의록 요약]]
+- [[2026-04-08 마켓플레이스 입점 조건 메일 요약]]
+- [[인플루언서 대행사 제안서 요약]]
+- [[2026-04-20 바이어 미팅록 - 뷰티 편집숍 체인 요약]]
+- [[2026-04-21 팝업 콘셉트 회의록 요약]]
+- [[2026-04-22 성분·라벨 규정 확인 메일 요약]]
+- [[2026-04-27 출시 준비 채널 대화 요약]]
+- [[캠페인 이미지 모음 요약]]
+-->
+</body></html>
